@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Calculator</title>
+  <style>
+    #title {
+      text-align: center;
+      color: white;
+      font-family: Arial, sans-serif;
+      margin-top: 20px;
+      margin-bottom: 0;
+      font-style: italic;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: rgba(66, 93, 66, 0.915);
+    }
+
+    #calc {
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 20px;
+      border-radius: 8px;
+      width: 300px;
+      margin: 50px auto;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 10px 0;
+      box-sizing: border-box;
+      border: 1px solid rgba(66, 93, 66, 0.915);
+      border-radius: 4px;
+    }
+
+    #plus,
+    #minus,
+    #multiply,
+    #divide {
+      background-color: rgba(255, 255, 255, 0.915);
+      color: rgba(66, 93, 66, 0.915);
+      border: 1px solid rgba(66, 93, 66, 0.915);
+      padding: 10px 15px;
+      margin: 5px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    #plus:hover {
+      background-color: rgba(66, 93, 66, 0.915);
+      color: white;
+    }
+
+    #minus:hover {
+      background-color: rgba(66, 93, 66, 0.915);
+      color: white;
+    }
+
+    #multiply:hover {
+      background-color: rgba(66, 93, 66, 0.915);
+      color: white;
+    }
+
+    #divide:hover {
+      background-color: rgba(66, 93, 66, 0.915);
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <script>
+    function operation(operator) {
+      const num1 = parseFloat(document.getElementById('num1').value);
+      const num2 = parseFloat(document.getElementById('num2').value);
+      let result;
+
+      if (isNaN(num1) || isNaN(num2)) {
+        alert("Please enter valid numbers.");
+        return;
+      }
+
+      switch (operator) {
+        case '+':
+          result = num1 + num2;
+          break;
+        case '-':
+          result = num1 - num2;
+          break;
+        case '*':
+          result = num1 * num2;
+          break;
+        case '/':
+          if (num2 === 0) {
+            alert("Cannot divide by zero.");
+            return;
+          }
+          result = num1 / num2;
+          break;
+        default:
+          alert("Invalid operator.");
+          return;
+      }
+
+      alert(`The result is: ${result}`);
+
+    }
+
+  </script>
+
+  <h1 id="title">Mini Calculator</h1>
+
+  <div id="calc">
+    <label for="number1">Enter the 1st number:</label>
+    <input type="number" id="num1" step="1" required>
+
+    <br>
+
+    <label for="number2">Enter the 2nd number:</label>
+    <input type="number" id="num2" step="1" required>
+
+    <br>
+
+    <button id="plus" onclick="operation('+')">+</button>
+    <button id="minus" onclick="operation('-')">-</button>
+    <button id="multiply" onclick="operation('*')">*</button>
+    <button id="divide" onclick="operation('/')">/</button>
+  </div>
+
+</body>
+
+</html>
